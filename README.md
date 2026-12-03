@@ -17,6 +17,8 @@ python3 -m cpmath.lesson01           # every number and output lesson 1 shows
 python3 -m cpmath.euclid_trace 75 27 > trace-75-27.json   # lesson 1's figure
 python3 -m cpmath.lesson02           # lesson 2 (add --scan for the 8-second float-sqrt search)
 python3 -m cpmath.multiples_trace -9 13 4 > multiples-9-13-4.json   # lesson 2's figure
+python3 -m cpmath.lesson03           # lesson 3
+python3 -m cpmath.subarray_gcd_trace 3 24 36 12 8 6 9 30 > runs.json   # lesson 3's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -30,6 +32,7 @@ reproducible.
 |---|---|---|
 | 1. GCD, Euclid, and Bézout | `cpmath/gcd.py` | `gcd`, `lcm`, `ext_gcd`, `solve_linear` (ax + by = c), `euclid_steps`, `euclid_tiling` (the figure's geometry) |
 | 2. Integer division, floors and ceilings | `cpmath/division.py` | `ceil_div`, `trunc_div` and `trunc_mod` (C's rounding), `count_multiples`, `count_congruent`, `isqrt` (Newton), `ceil_sqrt`, `is_square` |
+| 3. GCD over arrays and subarrays | `cpmath/gcd_arrays.py` | `gcd_all`, `prefix_gcds`, `suffix_gcds`, `gcd_without_each`, `shifted_gcd` (through differences), `subarray_gcd_runs`, `count_subarrays_with_gcd`, `subarray_gcd_counts`, `shortest_subarray_with_gcd_1` |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
