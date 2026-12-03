@@ -5,6 +5,7 @@
 import math
 import math.integer
 import sys
+import warnings
 from functools import reduce
 
 from cpmath.gcd import (euclid_steps, ext_gcd, ext_gcd_rows, fib, gcd, lcm,
@@ -32,6 +33,12 @@ def main():
 
     section("Euclid on 1071, 462")
     show_steps(1071, 462)
+
+    section("without abs: a, b = b, a % b on (12, -18)")
+    a, b = 12, -18
+    while b:
+        a, b = b, a % b
+    print("result:", a)
 
     section("figures")
     show_steps(75, 27)
@@ -87,6 +94,11 @@ def main():
         print(f"{expr} -> {eval(expr)}")
     print("math.gcd is math.integer.gcd ->", math.gcd is math.integer.gcd,
           " math.lcm is math.integer.lcm ->", math.lcm is math.integer.lcm)
+    print("type(math.gcd) ->", type(math.gcd).__name__)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        math.gcd(4, 6), math.lcm(4, 6)
+    print("math.gcd and math.lcm with warnings as errors: no warning")
     try:
         math.gcd(2.0, 4)
     except TypeError as e:
