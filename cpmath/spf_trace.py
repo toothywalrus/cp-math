@@ -41,7 +41,8 @@ def spf_trace(n, x):
         p += 1
     crossed = sorted(int(k) for k in labels)
     frames.append({"caption": f"p = {p}: {p}·{p} > {n}, so the table is done. Every number "
-                              f"without a label is prime and is its own smallest prime factor.",
+                              f"from 2 without a label is prime and is its own smallest prime "
+                              f"factor.",
                    "dim": [1], "crossed": crossed, "new": [], "on": [], "labels": dict(labels)})
     assert spf == spf_sieve(n)
 
