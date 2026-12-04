@@ -31,6 +31,8 @@ python3 -m cpmath.lesson08           # lesson 8 (add --time for the timings)
 python3 -m cpmath.segmented_trace 100 159 > segment-100-159.json   # lesson 8's figure
 python3 -m cpmath.lesson09           # lesson 9 (add --time for the timings)
 python3 -m cpmath.divisor_sieve_trace 30 > divisors-30.json   # lesson 9's figure
+python3 -m cpmath.lesson10           # lesson 10 (add --time for the timings)
+python3 -m cpmath.legendre_trace 50 2 5 > legendre-50.json   # lesson 10's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -51,6 +53,7 @@ reproducible.
 | 7. Smallest-prime-factor sieve | `cpmath/spf.py` | `spf_sieve` (list), `spf_table` (array, slice assignments), `factorize_spf`, `distinct_primes_spf`, `count_divisors_spf` |
 | 8. The segmented sieve | `cpmath/segmented.py` | `first_multiple`, `segment` (plain loop), `segment_flags` (bytearray slices), `primes_in_range`, `count_primes_segmented` (windows of a fixed size), `segment_writes` |
 | 9. Number and sum of divisors | `cpmath/divisors.py` | `num_divisors`, `sum_divisors`, `divisors_from_factors`, `divisor_count_sieve`, `divisor_sum_sieve`, `divisor_lists` (the harmonic-series sieve), `harmonic_steps`, `max_divisors` (most divisors up to a limit) |
+| 10. Prime powers in factorials | `cpmath/factorial_primes.py` | `legendre`, `digit_sum`, `legendre_digits`, `factorial_factorization`, `trailing_zeros` (any base), `factorial_divisible`, `smallest_factorial_multiple`, `binomial_exponent`, `carries` (Kummer) |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -119,6 +122,16 @@ and, with `--overflow`, in `int`; runs the harmonic sieve of d and sigma to
 ```sh
 c++ -std=c++20 -O2 demos/divisors.cpp -o /tmp/div && /tmp/div
 c++ -std=c++20 -fsanitize=undefined demos/divisors.cpp -o /tmp/div_ub && /tmp/div_ub --overflow
+```
+
+`demos/legendre.cpp` (lesson 10) computes the exponent of p in n! with a
+running power of p and by repeated division; `--overflow` runs the two
+cases where the running power overflows (the second one does not finish,
+hence the `timeout`):
+
+```sh
+c++ -std=c++20 -O2 demos/legendre.cpp -o /tmp/leg && /tmp/leg
+c++ -std=c++20 -fsanitize=undefined demos/legendre.cpp -o /tmp/leg_ub && timeout 10 /tmp/leg_ub --overflow
 ```
 
 ## Licence
