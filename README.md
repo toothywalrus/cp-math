@@ -12,7 +12,7 @@ never move.
 ## Run
 
 ```sh
-python3 -m unittest                  # all tests (about 12 seconds)
+python3 -m unittest                  # all tests (about 30 seconds)
 python3 -m cpmath.lesson01           # every number and output lesson 1 shows
 python3 -m cpmath.euclid_trace 75 27 > trace-75-27.json   # lesson 1's figure
 python3 -m cpmath.lesson02           # lesson 2 (add --scan for the 8-second float-sqrt search)
@@ -27,6 +27,8 @@ python3 -m cpmath.lesson06           # lesson 6 (add --time for the timings)
 python3 -m cpmath.linear_sieve_trace 50 > linear-50.json   # lesson 6's figure
 python3 -m cpmath.lesson07           # lesson 7 (add --time for the timings)
 python3 -m cpmath.spf_trace 100 90 > spf-100-90.json      # lesson 7's figure
+python3 -m cpmath.lesson08           # lesson 8 (add --time for the timings)
+python3 -m cpmath.segmented_trace 100 159 > segment-100-159.json   # lesson 8's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -45,6 +47,7 @@ reproducible.
 | 5. The sieve of Eratosthenes | `cpmath/sieve.py` | `sieve` (list of bools), `sieve_flags` (bytearray slices), `primes_up_to`, `count_primes`, `crossings` (the writes, counted) |
 | 6. The linear sieve | `cpmath/linear_sieve.py` | `linear_sieve` (smallest prime factors and primes), `linear_sieve_counts`, `multiplicative` (any f from f(p^e)), `divisor_counts`, `divisor_sums`, `mobius_sieve`, `phi_sieve`, `omega_sieve` |
 | 7. Smallest-prime-factor sieve | `cpmath/spf.py` | `spf_sieve` (list), `spf_table` (array, slice assignments), `factorize_spf`, `distinct_primes_spf`, `count_divisors_spf` |
+| 8. The segmented sieve | `cpmath/segmented.py` | `first_multiple`, `segment` (plain loop), `segment_flags` (bytearray slices), `primes_in_range`, `count_primes_segmented` (windows of a fixed size), `segment_writes` |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -93,6 +96,16 @@ each, and checks that they agree:
 
 ```sh
 c++ -std=c++20 -O2 demos/spf.cpp -o /tmp/spf && /tmp/spf
+```
+
+`demos/segmented.cpp` (lesson 8) counts the primes up to 10^9 with one
+table and with windows of five sizes, timing each, counts the primes in a
+window above 10^12, and with `--overflow` runs an `int` window that ends at
+`INT_MAX`:
+
+```sh
+c++ -std=c++20 -O2 demos/segmented.cpp -o /tmp/seg && /tmp/seg
+c++ -std=c++20 -fsanitize=undefined demos/segmented.cpp -o /tmp/seg_ub && /tmp/seg_ub --overflow
 ```
 
 ## Licence
