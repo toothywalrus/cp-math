@@ -29,6 +29,8 @@ python3 -m cpmath.lesson07           # lesson 7 (add --time for the timings)
 python3 -m cpmath.spf_trace 100 90 > spf-100-90.json      # lesson 7's figure
 python3 -m cpmath.lesson08           # lesson 8 (add --time for the timings)
 python3 -m cpmath.segmented_trace 100 159 > segment-100-159.json   # lesson 8's figure
+python3 -m cpmath.lesson09           # lesson 9 (add --time for the timings)
+python3 -m cpmath.divisor_sieve_trace 30 > divisors-30.json   # lesson 9's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -48,6 +50,7 @@ reproducible.
 | 6. The linear sieve | `cpmath/linear_sieve.py` | `linear_sieve` (smallest prime factors and primes), `linear_sieve_counts`, `multiplicative` (any f from f(p^e)), `divisor_counts`, `divisor_sums`, `mobius_sieve`, `phi_sieve`, `omega_sieve` |
 | 7. Smallest-prime-factor sieve | `cpmath/spf.py` | `spf_sieve` (list), `spf_table` (array, slice assignments), `factorize_spf`, `distinct_primes_spf`, `count_divisors_spf` |
 | 8. The segmented sieve | `cpmath/segmented.py` | `first_multiple`, `segment` (plain loop), `segment_flags` (bytearray slices), `primes_in_range`, `count_primes_segmented` (windows of a fixed size), `segment_writes` |
+| 9. Number and sum of divisors | `cpmath/divisors.py` | `num_divisors`, `sum_divisors`, `divisors_from_factors`, `divisor_count_sieve`, `divisor_sum_sieve`, `divisor_lists` (the harmonic-series sieve), `harmonic_steps`, `max_divisors` (most divisors up to a limit) |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -106,6 +109,16 @@ window above 10^12, and with `--overflow` runs an `int` window that ends at
 ```sh
 c++ -std=c++20 -O2 demos/segmented.cpp -o /tmp/seg && /tmp/seg
 c++ -std=c++20 -fsanitize=undefined demos/segmented.cpp -o /tmp/seg_ub && /tmp/seg_ub --overflow
+```
+
+`demos/divisors.cpp` (lesson 9) computes sigma(735134400) in `long long`
+and, with `--overflow`, in `int`; runs the harmonic sieve of d and sigma to
+10^7; and stores the divisors of every number up to 10^6 as a
+`vector<vector<int>>` and as one array with offsets:
+
+```sh
+c++ -std=c++20 -O2 demos/divisors.cpp -o /tmp/div && /tmp/div
+c++ -std=c++20 -fsanitize=undefined demos/divisors.cpp -o /tmp/div_ub && /tmp/div_ub --overflow
 ```
 
 ## Licence
