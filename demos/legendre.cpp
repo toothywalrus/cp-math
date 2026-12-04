@@ -3,7 +3,7 @@
 // by p repeatedly never forms a power.
 //
 //   c++ -std=c++20 -O2 demos/legendre.cpp -o /tmp/leg && /tmp/leg
-//   c++ -std=c++20 -fsanitize=undefined demos/legendre.cpp -o /tmp/leg_ub && /tmp/leg_ub --overflow
+//   c++ -std=c++20 -fsanitize=undefined demos/legendre.cpp -o /tmp/leg_ub && timeout 10 /tmp/leg_ub --overflow
 #include <climits>
 #include <cstdio>
 #include <cstring>
