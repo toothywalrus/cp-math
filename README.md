@@ -21,6 +21,8 @@ python3 -m cpmath.lesson03           # lesson 3
 python3 -m cpmath.subarray_gcd_trace 3 24 36 12 8 6 9 30 > runs.json   # lesson 3's figure
 python3 -m cpmath.lesson04           # lesson 4 (add --time for the timings)
 python3 -m cpmath.factor_trace 8730 > factor-8730.json   # lesson 4's figure
+python3 -m cpmath.lesson05           # lesson 5 (add --time for the timings)
+python3 -m cpmath.sieve_trace 60 > sieve-60.json        # lesson 5's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -36,6 +38,7 @@ reproducible.
 | 2. Integer division, floors and ceilings | `cpmath/division.py` | `ceil_div`, `trunc_div` and `trunc_mod` (C's rounding), `count_multiples`, `count_congruent`, `isqrt` (Newton), `ceil_sqrt`, `is_square` |
 | 3. GCD over arrays and subarrays | `cpmath/gcd_arrays.py` | `gcd_all`, `prefix_gcds`, `suffix_gcds`, `gcd_without_each`, `shifted_gcd` (through differences), `subarray_gcd_runs`, `count_subarrays_with_gcd`, `subarray_gcd_counts`, `shortest_subarray_with_gcd_1` |
 | 4. Primality and factoring by trial division | `cpmath/trial_division.py` | `is_prime`, `is_prime_wheel` (6k ± 1), `smallest_prime_factor`, `factorize`, `divisors`, `primes_by_trial`, `factorize_with_primes`, `count_trial_divisions` |
+| 5. The sieve of Eratosthenes | `cpmath/sieve.py` | `sieve` (list of bools), `sieve_flags` (bytearray slices), `primes_up_to`, `count_primes`, `crossings` (the writes, counted) |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -57,6 +60,16 @@ clang++ -std=c++17 -fsanitize=undefined demos/division.cpp -o /tmp/division && /
 ```sh
 clang++ -std=c++17 -fsanitize=undefined demos/trial_division.cpp -o /tmp/td && /tmp/td
 clang++ -std=c++17 -O2 demos/trial_division.cpp -o /tmp/td && /tmp/td --time
+```
+
+`demos/sieve.cpp` (lesson 5) measures the memory of `vector<bool>`,
+`vector<char>` and `bitset` for a sieve up to 10^8, times each, and shows the
+`int` overflow in `j = i * i` when the outer loop runs to n:
+
+```sh
+c++ -std=c++20 -O2 demos/sieve.cpp -o /tmp/sieve && /tmp/sieve
+/tmp/sieve --local-bitset            # the bitset on the stack: crashes here
+c++ -std=c++20 -fsanitize=undefined demos/sieve.cpp -o /tmp/sieve_ub && /tmp/sieve_ub --overflow 46349
 ```
 
 ## Licence
