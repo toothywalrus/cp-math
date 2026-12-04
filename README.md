@@ -12,7 +12,7 @@ never move.
 ## Run
 
 ```sh
-python3 -m unittest                  # all tests (a few seconds)
+python3 -m unittest                  # all tests (about 12 seconds)
 python3 -m cpmath.lesson01           # every number and output lesson 1 shows
 python3 -m cpmath.euclid_trace 75 27 > trace-75-27.json   # lesson 1's figure
 python3 -m cpmath.lesson02           # lesson 2 (add --scan for the 8-second float-sqrt search)
@@ -25,6 +25,8 @@ python3 -m cpmath.lesson05           # lesson 5 (add --time for the timings)
 python3 -m cpmath.sieve_trace 60 > sieve-60.json        # lesson 5's figure
 python3 -m cpmath.lesson06           # lesson 6 (add --time for the timings)
 python3 -m cpmath.linear_sieve_trace 50 > linear-50.json   # lesson 6's figure
+python3 -m cpmath.lesson07           # lesson 7 (add --time for the timings)
+python3 -m cpmath.spf_trace 100 90 > spf-100-90.json      # lesson 7's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -42,6 +44,7 @@ reproducible.
 | 4. Primality and factoring by trial division | `cpmath/trial_division.py` | `is_prime`, `is_prime_wheel` (6k ± 1), `smallest_prime_factor`, `factorize`, `divisors`, `primes_by_trial`, `factorize_with_primes`, `count_trial_divisions` |
 | 5. The sieve of Eratosthenes | `cpmath/sieve.py` | `sieve` (list of bools), `sieve_flags` (bytearray slices), `primes_up_to`, `count_primes`, `crossings` (the writes, counted) |
 | 6. The linear sieve | `cpmath/linear_sieve.py` | `linear_sieve` (smallest prime factors and primes), `linear_sieve_counts`, `multiplicative` (any f from f(p^e)), `divisor_counts`, `divisor_sums`, `mobius_sieve`, `phi_sieve`, `omega_sieve` |
+| 7. Smallest-prime-factor sieve | `cpmath/spf.py` | `spf_sieve` (list), `spf_table` (array, slice assignments), `factorize_spf`, `distinct_primes_spf`, `count_divisors_spf` |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -82,6 +85,14 @@ each, and records the largest `i * p` it computes:
 ```sh
 c++ -std=c++20 -O2 demos/linear_sieve.cpp -o /tmp/ls && /tmp/ls
 c++ -std=c++20 -O2 -fsanitize=undefined demos/linear_sieve.cpp -o /tmp/ls_ub && /tmp/ls_ub
+```
+
+`demos/spf.cpp` (lesson 7) builds the smallest-prime-factor table up to
+10^8 as `int` and as `uint16_t` (0 for a prime), factors every number with
+each, and checks that they agree:
+
+```sh
+c++ -std=c++20 -O2 demos/spf.cpp -o /tmp/spf && /tmp/spf
 ```
 
 ## Licence
