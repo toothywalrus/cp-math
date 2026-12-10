@@ -105,10 +105,9 @@ def main(argv):
     section("exercises")
     print("1.", inverse(23, 100), 23 * inverse(23, 100))
     print("2.", [(a, inverse(a, 12)) for a in range(12) if math.gcd(a, 12) == 1])
-    print("3.", (inverse(2, MOD) + inverse(3, MOD)) % MOD, div_mod(5, 6, MOD))
+    print("3.", inverse(7, 26), div_mod(3, 7, 26), 7 * div_mod(3, 7, 26))
     print("4.", [(a, pow(a, 8, 10), inverse(a, 10)) for a in range(10) if math.gcd(a, 10) == 1])
     print("5.", {q: [a for a in range(1, q) if a * a % q == 1] for q in (13, 97, 101, 7919)})
-    print("6.", inverses_upto(12, 13)[12], 13 % 13)
 
 
 if __name__ == "__main__":
