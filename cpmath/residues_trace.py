@@ -38,10 +38,12 @@ def residues_trace(lo, hi, m):
     frame(f"The class of {r}: {', '.join(map(str, cls))}. Any two of them differ by a "
           f"multiple of {m}, so they are congruent mod {m}, and x % {m} == {r} for each.",
           py, on=cls)
-    frame(f"C++'s % takes the sign of the left operand: {negs[-1]} % {m} is "
-          f"{trunc_mod(negs[-1], m)} there. All {len(wrong)} negative numbers off the "
+    x = r - 2 * m
+    assert x in negs
+    frame(f"C++'s % takes the sign of the left operand: {x} % {m} is "
+          f"{trunc_mod(x, m)} there. All {len(wrong)} negative numbers off the "
           f"first column get a negative remainder, so a column now shows two values, "
-          f"although {trunc_mod(negs[-1], m)} and {r} are congruent.", c, on=cls, new=wrong)
+          f"although {trunc_mod(x, m)} and {r} are congruent.", c, on=cls, new=wrong)
     frame(f"The fix in C++: if the remainder is negative, add {m}. That gives Python's "
           f"x % {m} back, one value per column.", py, on=cls)
     def term(y):
