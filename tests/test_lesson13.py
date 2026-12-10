@@ -21,9 +21,9 @@ class TestExercises(unittest.TestCase):
         self.assertEqual(pow(7, -1, 26), 15)
 
     def test_4_fermat_mod_10(self):
-        self.assertEqual(pow(3, 8, 10), 1)
-        self.assertNotEqual(3 * pow(3, 8, 10) % 10, 1)
-        self.assertEqual(pow(3, -1, 10), 7)
+        rows = [(a, pow(a, 8, 10), pow(a, -1, 10)) for a in range(10) if any(a * x % 10 == 1 for x in range(10))]
+        self.assertEqual(rows, [(1, 1, 1), (3, 1, 7), (7, 1, 3), (9, 1, 9)])
+        self.assertEqual([a for a, f, inv in rows if f == inv], [1, 9])
 
     def test_5_self_inverse(self):
         for p in primes_up_to(3000):

@@ -79,6 +79,8 @@ def main(argv):
     print(f"inverses_upto(10**6, MOD): all i * inv[i] % MOD == 1: "
           f"{all(i * inv[i] % MOD == 1 for i in range(1, 10 ** 6 + 1))}")
     print(attempt("inverses_upto(13, 13)", {"inverses_upto": inverses_upto}))
+    print(f"mod 15: inverse(4, 15) = {inverse(4, 15)}, 15 = {15 // 4} * 4 + {15 % 4}, "
+          f"gcd(3, 15) = {math.gcd(3, 15)}")
 
     section("batch")
     rng = random.Random(13)

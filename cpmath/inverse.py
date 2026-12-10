@@ -21,7 +21,7 @@ def inverse(a, m):
 def inverse_fermat(a, p):
     """The inverse of a mod a prime p, for a not divisible by p: a**(p - 2),
     since a**(p - 1) == 1 (mod p) by Fermat's little theorem. The function
-    cannot check that p is prime; for a composite p the result is wrong."""
+    cannot check that p is prime; for a composite p the result may be wrong."""
     if a % p == 0:
         raise ValueError(f"{a} is divisible by {p}: no inverse")
     return pow_mod(a, p - 2, p)
