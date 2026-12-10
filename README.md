@@ -33,6 +33,8 @@ python3 -m cpmath.lesson09           # lesson 9 (add --time for the timings)
 python3 -m cpmath.divisor_sieve_trace 30 > divisors-30.json   # lesson 9's figure
 python3 -m cpmath.lesson10           # lesson 10 (add --time for the timings)
 python3 -m cpmath.legendre_trace 50 2 5 > legendre-50.json   # lesson 10's figure
+python3 -m cpmath.lesson11           # lesson 11 (add --time for the timings)
+python3 -m cpmath.residues_trace -15 19 5 > residues-5.json   # lesson 11's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -54,6 +56,7 @@ reproducible.
 | 8. The segmented sieve | `cpmath/segmented.py` | `first_multiple`, `segment` (plain loop), `segment_flags` (bytearray slices), `primes_in_range`, `count_primes_segmented` (windows of a fixed size), `segment_writes` |
 | 9. Number and sum of divisors | `cpmath/divisors.py` | `num_divisors`, `sum_divisors`, `divisors_from_factors`, `divisor_count_sieve`, `divisor_sum_sieve`, `divisor_lists` (the harmonic-series sieve), `harmonic_steps`, `max_divisors` (most divisors up to a limit) |
 | 10. Prime powers in factorials | `cpmath/factorial_primes.py` | `legendre`, `digit_sum`, `legendre_digits`, `factorial_factorization`, `trailing_zeros` (any base), `factorial_divisible`, `smallest_factorial_multiple`, `binomial_exponent`, `carries` (Kummer) |
+| 11. Arithmetic mod m | `cpmath/modular.py` | `congruent`, `prod_mod`, `factorial_mod`, `poly_mod` (Horner), `decimal_mod` (a decimal string's residue), `count_subarrays_divisible` (prefix sums by residue), `count_pairs_divisible` |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -132,6 +135,15 @@ hence the `timeout`):
 ```sh
 c++ -std=c++20 -O2 demos/legendre.cpp -o /tmp/leg && /tmp/leg
 c++ -std=c++20 -fsanitize=undefined demos/legendre.cpp -o /tmp/leg_ub && timeout 10 /tmp/leg_ub --overflow
+```
+
+`demos/modular.cpp` (lesson 11) counts subarrays with a sum divisible by k
+with a map keyed by C++'s `%` and by the corrected remainder, against brute
+force; `--overflow` adds residues mod 10^9 + 7 and multiplies them in `int`:
+
+```sh
+c++ -std=c++20 -O2 demos/modular.cpp -o /tmp/mod && /tmp/mod
+c++ -std=c++20 -fsanitize=undefined demos/modular.cpp -o /tmp/mod_ub && /tmp/mod_ub --overflow
 ```
 
 ## Licence
