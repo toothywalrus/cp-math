@@ -63,7 +63,7 @@ def main(argv):
           [x for x in range(-15, 20) if trunc_mod(x, 5) != x % 5])
 
     section("negative")
-    a, b, m = 3, 10, 6
+    a, b, m = 1, 5, 6
     print(f"({a} - {b}) % {m} = {(a - b) % m} in Python; C++'s remainder {trunc_mod(a - b, m)}, "
           f"plus {m}: {trunc_mod(a - b, m) + m}")
 

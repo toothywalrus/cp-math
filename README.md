@@ -35,6 +35,8 @@ python3 -m cpmath.lesson10           # lesson 10 (add --time for the timings)
 python3 -m cpmath.legendre_trace 50 2 5 > legendre-50.json   # lesson 10's figure
 python3 -m cpmath.lesson11           # lesson 11 (add --time for the timings)
 python3 -m cpmath.residues_trace -15 19 5 > residues-5.json   # lesson 11's figure
+python3 -m cpmath.lesson12           # lesson 12 (add --time for the timings)
+python3 -m cpmath.power_trace 7 45 1000 > pow-7-45-1000.json   # lesson 12's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -57,6 +59,7 @@ reproducible.
 | 9. Number and sum of divisors | `cpmath/divisors.py` | `num_divisors`, `sum_divisors`, `divisors_from_factors`, `divisor_count_sieve`, `divisor_sum_sieve`, `divisor_lists` (the harmonic-series sieve), `harmonic_steps`, `max_divisors` (most divisors up to a limit) |
 | 10. Prime powers in factorials | `cpmath/factorial_primes.py` | `legendre`, `digit_sum`, `legendre_digits`, `factorial_factorization`, `trailing_zeros` (any base), `factorial_divisible`, `smallest_factorial_multiple`, `binomial_exponent`, `carries` (Kummer) |
 | 11. Arithmetic mod m | `cpmath/modular.py` | `congruent`, `prod_mod`, `factorial_mod`, `poly_mod` (Horner), `decimal_mod` (a decimal string's residue), `count_subarrays_divisible` (prefix sums by residue), `count_pairs_divisible` |
+| 12. Fast exponentiation | `cpmath/power.py` | `pow_mod` (square-and-multiply from the lowest bit), `pow_mod_left` (from the highest), `power` (any associative product), `mat_mul`, `mat_pow`, `fib_matrix`, `fib_doubling`, `linear_recurrence` (companion matrix), `pow_mod_digits` (exponent as a decimal string), `mul_mod` (by doubling) |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -144,6 +147,16 @@ force; `--overflow` adds residues mod 10^9 + 7 and multiplies them in `int`:
 ```sh
 c++ -std=c++20 -O2 demos/modular.cpp -o /tmp/mod && /tmp/mod
 c++ -std=c++20 -fsanitize=undefined demos/modular.cpp -o /tmp/mod_ub && /tmp/mod_ub --overflow
+```
+
+`demos/power.cpp` (lesson 12) computes 3^(10^18) mod m with `long long`,
+with `unsigned __int128` and with multiplication by doubling, for
+m = 10^9 + 7 and m = 10^18 + 9 (where the `long long` product overflows);
+`--time` times a loop of 10^9 modular multiplications and each power:
+
+```sh
+c++ -std=c++20 -O2 demos/power.cpp -o /tmp/pw && /tmp/pw && /tmp/pw --time
+c++ -std=c++20 -fsanitize=undefined demos/power.cpp -o /tmp/pw_ub && /tmp/pw_ub
 ```
 
 ## Licence
