@@ -90,7 +90,7 @@ def main(argv):
     print("F(0..12) =", fib_list(12, 10 ** 9))
     print(f"fib_matrix(10**18, MOD) = {fib_matrix(10 ** 18, MOD)}, "
           f"fib_doubling(10**18, MOD) = {fib_doubling(10 ** 18, MOD)}")
-    print(f"F(90) exactly = {fib_doubling(90, 10 ** 30)[0]}, F(93) = {fib_doubling(93, 10 ** 30)[0]}, "
+    print(f"F(92) exactly = {fib_doubling(92, 10 ** 30)[0]}, F(93) = {fib_doubling(93, 10 ** 30)[0]}, "
           f"2**63 - 1 = {2 ** 63 - 1}")
     trib = [0, 1, 1]
     for _ in range(30):
@@ -116,6 +116,10 @@ def main(argv):
           f"{mul_mod(m - 1, m - 2, m)} (exact {(m - 1) * (m - 2) % m})")
     print(f"(m - 1)**2 = {(m - 1) ** 2} > 2**63 - 1: {(m - 1) ** 2 > 2 ** 63 - 1}; "
           f"< 2**127: {(m - 1) ** 2 < 2 ** 127}")
+    print(f"the C++ demo's checksums: sum of pow(3 + i, 10**18, MOD) for i < 10**6, mod MOD = "
+          f"{sum(pow(3 + i, 10 ** 18, MOD) for i in range(10 ** 6)) % MOD}; "
+          f"sum of pow(3 + i, 10**18, m) for i < 10**5, mod m = "
+          f"{sum(pow(3 + i, 10 ** 18, m) for i in range(10 ** 5)) % m}")
 
     old = sys.get_int_max_str_digits()
     if "--time" in argv:
@@ -144,9 +148,7 @@ def main(argv):
     period = next(k for k in range(1, 1000) if fib_doubling(k, 10) == (0, 1))
     print("4.", [fib_doubling(n, 10)[0] for n in range(0, 20)], fib_doubling(60, 10), "period", period)
     print("5.", pow_mod_digits(3, "1" + "0" * 21, 1000), pow(3, 10 ** 21, 1000), pow(3, 100, 1000))
-    M = mat_pow([[1, 1], [1, 0]], 7, 10 ** 9)
-    M2 = mat_pow([[1, 1], [1, 0]], 14, 10 ** 9)
-    print("6.", M, M2, fib_doubling(7, 10 ** 9), fib_doubling(14, 10 ** 9))
+
 
 if __name__ == "__main__":
     main(sys.argv[1:])
