@@ -87,6 +87,11 @@ class TestTables(unittest.TestCase):
                     self.assertEqual(inv[i], pow(i, -1, p), (i, p))
             with self.assertRaises(ValueError):
                 inverses_upto(p, p)
+        # mod 15 the recurrence breaks: 4 has an inverse, the remainder 3 does not
+        self.assertEqual(inverse(4, 15), 4)
+        self.assertEqual(divmod(15, 4), (3, 3))
+        with self.assertRaises(ValueError):
+            inverse(3, 15)
         inv = inverses_upto(10 ** 5, MOD)
         self.assertTrue(all(i * inv[i] % MOD == 1 for i in range(1, 10 ** 5 + 1)))
 
