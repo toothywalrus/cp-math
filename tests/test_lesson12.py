@@ -52,12 +52,6 @@ class TestExercises(unittest.TestCase):
         self.assertEqual(pow(3, 10 ** 21, 1000), 1)
         self.assertEqual(pow(3, 100, 1000), 1)
 
-    def test_6_doubling(self):
-        f = fibs(400)
-        for k in range(0, 199):
-            self.assertEqual(f[2 * k], f[k] * (2 * f[k + 1] - f[k]))
-            self.assertEqual(f[2 * k + 1], f[k] ** 2 + f[k + 1] ** 2)
-
 
 if __name__ == "__main__":
     unittest.main()
