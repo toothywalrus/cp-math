@@ -12,7 +12,7 @@ never move.
 ## Run
 
 ```sh
-python3 -m unittest                  # all tests (about 30 seconds)
+python3 -m unittest                  # all tests (about 40 seconds)
 python3 -m cpmath.lesson01           # every number and output lesson 1 shows
 python3 -m cpmath.euclid_trace 75 27 > trace-75-27.json   # lesson 1's figure
 python3 -m cpmath.lesson02           # lesson 2 (add --scan for the 8-second float-sqrt search)
@@ -37,6 +37,9 @@ python3 -m cpmath.lesson11           # lesson 11 (add --time for the timings)
 python3 -m cpmath.residues_trace -15 19 5 > residues-5.json   # lesson 11's figure
 python3 -m cpmath.lesson12           # lesson 12 (add --time for the timings)
 python3 -m cpmath.power_trace 7 45 1000 > pow-7-45-1000.json   # lesson 12's figure
+python3 -m cpmath.lesson13           # lesson 13 (add --time for the timings)
+python3 -m cpmath.inverse_trace euclid 17 60 > inverse-17-60.json   # lesson 13's figures
+python3 -m cpmath.inverse_trace table 12 13 > inverses-13.json
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -60,6 +63,7 @@ reproducible.
 | 10. Prime powers in factorials | `cpmath/factorial_primes.py` | `legendre`, `digit_sum`, `legendre_digits`, `factorial_factorization`, `trailing_zeros` (any base), `factorial_divisible`, `smallest_factorial_multiple`, `binomial_exponent`, `carries` (Kummer) |
 | 11. Arithmetic mod m | `cpmath/modular.py` | `congruent`, `prod_mod`, `factorial_mod`, `poly_mod` (Horner), `decimal_mod` (a decimal string's residue), `count_subarrays_divisible` (prefix sums by residue), `count_pairs_divisible` |
 | 12. Fast exponentiation | `cpmath/power.py` | `pow_mod` (square-and-multiply from the lowest bit), `pow_mod_left` (from the highest), `power` (any associative product), `mat_mul`, `mat_pow`, `fib_matrix`, `fib_doubling`, `linear_recurrence` (companion matrix), `pow_mod_digits` (exponent as a decimal string), `mul_mod` (by doubling) |
+| 13. Modular inverses | `cpmath/inverse.py` | `inverse` (extended Euclid, any modulus), `inverse_fermat` (prime modulus), `div_mod`, `inverses_upto` (1..n mod a prime in linear time), `batch_inverses` (any list, one inversion) |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -157,6 +161,16 @@ m = 10^9 + 7 and m = 10^18 + 9 (where the `long long` product overflows);
 ```sh
 c++ -std=c++20 -O2 demos/power.cpp -o /tmp/pw && /tmp/pw && /tmp/pw --time
 c++ -std=c++20 -fsanitize=undefined demos/power.cpp -o /tmp/pw_ub && /tmp/pw_ub
+```
+
+`demos/inverse.cpp` (lesson 13) turns extended Euclid's negative coefficient
+into the inverse, and with `--time` computes the inverses of 1..10^7 mod
+10^9 + 7 by the linear table, by Fermat and by extended Euclid; `--overflow`
+builds the table with an `int` product:
+
+```sh
+c++ -std=c++20 -O2 demos/inverse.cpp -o /tmp/inv && /tmp/inv && /tmp/inv --time
+c++ -std=c++20 -fsanitize=undefined demos/inverse.cpp -o /tmp/inv_ub && /tmp/inv_ub --overflow
 ```
 
 ## Licence
