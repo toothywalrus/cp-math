@@ -23,7 +23,7 @@ class TestExercises(unittest.TestCase):
     def test_4_fermat_mod_10(self):
         rows = [(a, pow(a, 8, 10), pow(a, -1, 10)) for a in range(10) if any(a * x % 10 == 1 for x in range(10))]
         self.assertEqual(rows, [(1, 1, 1), (3, 1, 7), (7, 1, 3), (9, 1, 9)])
-        self.assertEqual([a for a, f, inv in rows if f == inv], [1, 9])
+        self.assertEqual([a for a, f, inv in rows if f == inv], [1])
 
     def test_5_self_inverse(self):
         for p in primes_up_to(3000):
