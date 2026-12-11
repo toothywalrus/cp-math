@@ -46,6 +46,8 @@ python3 -m cpmath.lesson15           # lesson 15 (add --time for the timings)
 python3 -m cpmath.congruence_trace 12 18 30 > congruence-12-18-30.json   # lesson 15's figure
 python3 -m cpmath.lesson16           # lesson 16 (add --time for the timings)
 python3 -m cpmath.crt_trace 2:3 3:5 2:7 5:6 > crt-2-3-5-7-6.json   # lesson 16's figure
+python3 -m cpmath.lesson17           # lesson 17 (add --time for the timings)
+python3 -m cpmath.bsgs_trace 5 6 23 > bsgs-5-6-23.json   # lesson 17's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -73,6 +75,7 @@ reproducible.
 | 14. Euler's totient and Euler's theorem | `cpmath/totient.py` | `phi` (from the factorization), `totient_sieve` (every phi up to n), `euler_inverse`, `reduce_exponent` and `pow_mod_euler` (n % phi + phi, any base), `capped_power`, `tower_mod` (power towers mod m) |
 | 15. Linear congruences | `cpmath/congruence.py` | `solve_congruence` (a x = b mod m: None or the class x0 mod m/g), `congruence_solutions` (all of them in [0, m)), `solve_congruence_bezout` (the same through `solve_linear`), `count_solutions_in_range`, `step_cycles` (the cycles of x -> x + a mod m) |
 | 16. The Chinese remainder theorem | `cpmath/crt.py` | `crt_pair` (two congruences, any moduli: None or the class mod the lcm), `crt` (any number, merged one at a time), `crt_coprime` (the formula for pairwise coprime moduli), `crt_consistent` (the pairwise test) |
+| 17. Orders, primitive roots and discrete logarithms | `cpmath/discrete_log.py` | `order_naive`, `order` (from the primes of phi(m)), `is_primitive_root`, `has_primitive_root`, `primitive_root` (the smallest), `discrete_log_coprime` (baby-step giant-step, the smallest x), `discrete_log` (any a and m, by taking out gcd(a, m) first) |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -207,6 +210,14 @@ merging needs a 128-bit product once a modulus is near 10^12:
 ```sh
 c++ -std=c++20 -O2 demos/crt.cpp -o /tmp/crt && /tmp/crt
 c++ -std=c++20 -fsanitize=undefined demos/crt.cpp -o /tmp/crt_ub && /tmp/crt_ub
+```
+
+`demos/discrete_log.cpp` (lesson 17) finds the smallest x with 5^x = b
+(mod 10^9 + 7) by baby-step giant-step with `std::unordered_map` and by trying
+every exponent, timing both:
+
+```sh
+c++ -std=c++20 -O2 demos/discrete_log.cpp -o /tmp/dlog && /tmp/dlog
 ```
 
 ## Licence
