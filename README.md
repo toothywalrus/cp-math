@@ -12,7 +12,7 @@ never move.
 ## Run
 
 ```sh
-python3 -m unittest                  # all tests (about 45 seconds)
+python3 -m unittest                  # all tests (about a minute)
 python3 -m cpmath.lesson01           # every number and output lesson 1 shows
 python3 -m cpmath.euclid_trace 75 27 > trace-75-27.json   # lesson 1's figure
 python3 -m cpmath.lesson02           # lesson 2 (add --scan for the 8-second float-sqrt search)
@@ -50,6 +50,8 @@ python3 -m cpmath.lesson17           # lesson 17 (add --time for the timings)
 python3 -m cpmath.bsgs_trace 5 6 23 > bsgs-5-6-23.json   # lesson 17's figure
 python3 -m cpmath.lesson18           # lesson 18 (add --time for the timings)
 python3 -m cpmath.factorial_trace 6 13 6 2 > factorials-6-13.json   # lesson 18's figure
+python3 -m cpmath.lesson19           # lesson 19 (add --time for the timings)
+python3 -m cpmath.pascal_trace 9 6 > pascal-9-mod-6.json   # lesson 19's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -79,6 +81,7 @@ reproducible.
 | 16. The Chinese remainder theorem | `cpmath/crt.py` | `crt_pair` (two congruences, any moduli: None or the class mod the lcm), `crt` (any number, merged one at a time), `crt_coprime` (the formula for pairwise coprime moduli), `crt_consistent` (the pairwise test) |
 | 17. Orders, primitive roots and discrete logarithms | `cpmath/discrete_log.py` | `order_naive`, `order` (from the primes of phi(m)), `is_primitive_root`, `has_primitive_root`, `primitive_root` (the smallest), `discrete_log_coprime` (baby-step giant-step, the smallest x), `discrete_log` (any a and m, by taking out gcd(a, m) first) |
 | 18. Factorials, inverse factorials and nCr | `cpmath/binomial.py` | `factorial_tables` (k! and 1/k! mod a prime p > n, one power), `Binomials` (`C`, `P`, `multinomial`, `inverse` in O(1) each) |
+| 19. Binomial identities and Pascal's triangle | `cpmath/pascal.py` | `pascal_rows` and `pascal_row` (C(n, k) mod any m by Pascal's rule), `stars_and_bars`, `catalan` (exact), `catalan_mod_prime` (lesson 18's tables), `catalan_table` (the recurrence, mod any m) |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -231,6 +234,14 @@ and 10^7; `--overflow` takes the factorial product in `int`:
 ```sh
 c++ -std=c++20 -O2 demos/binomial.cpp -o /tmp/binom && /tmp/binom
 c++ -std=c++20 -fsanitize=undefined demos/binomial.cpp -o /tmp/binom_ub && /tmp/binom_ub --overflow
+```
+
+`demos/pascal.cpp` (lesson 19) builds every row of Pascal's triangle to
+5000 mod 10^9 as `int`, and finds the largest Catalan number in `long long`
+by the recurrence and where the binomial formula's loop overflows first:
+
+```sh
+c++ -std=c++20 -O2 demos/pascal.cpp -o /tmp/pascal && /tmp/pascal
 ```
 
 ## Licence
