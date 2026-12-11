@@ -12,7 +12,7 @@ never move.
 ## Run
 
 ```sh
-python3 -m unittest                  # all tests (about 35 seconds)
+python3 -m unittest                  # all tests (about 40 seconds)
 python3 -m cpmath.lesson01           # every number and output lesson 1 shows
 python3 -m cpmath.euclid_trace 75 27 > trace-75-27.json   # lesson 1's figure
 python3 -m cpmath.lesson02           # lesson 2 (add --scan for the 8-second float-sqrt search)
@@ -40,6 +40,8 @@ python3 -m cpmath.power_trace 7 45 1000 > pow-7-45-1000.json   # lesson 12's fig
 python3 -m cpmath.lesson13           # lesson 13 (add --time for the timings)
 python3 -m cpmath.inverse_trace euclid 17 60 > inverse-17-60.json   # lesson 13's figures
 python3 -m cpmath.inverse_trace table 12 13 > inverses-13.json
+python3 -m cpmath.lesson14           # lesson 14 (add --time for the timings)
+python3 -m cpmath.totient_trace 30 > phi-30.json   # lesson 14's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -64,6 +66,7 @@ reproducible.
 | 11. Arithmetic mod m | `cpmath/modular.py` | `congruent`, `prod_mod`, `factorial_mod`, `poly_mod` (Horner), `decimal_mod` (a decimal string's residue), `count_subarrays_divisible` (prefix sums by residue), `count_pairs_divisible` |
 | 12. Fast exponentiation | `cpmath/power.py` | `pow_mod` (square-and-multiply from the lowest bit), `pow_mod_left` (from the highest), `power` (any associative product), `mat_mul`, `mat_pow`, `fib_matrix`, `fib_doubling`, `linear_recurrence` (companion matrix), `pow_mod_digits` (exponent as a decimal string), `mul_mod` (by doubling) |
 | 13. Modular inverses | `cpmath/inverse.py` | `inverse` (extended Euclid, any modulus), `inverse_fermat` (prime modulus), `div_mod`, `inverses_upto` (1..n mod a prime in linear time), `batch_inverses` (any list, one inversion) |
+| 14. Euler's totient and Euler's theorem | `cpmath/totient.py` | `phi` (from the factorization), `totient_sieve` (every phi up to n), `euler_inverse`, `reduce_exponent` and `pow_mod_euler` (n % phi + phi, any base), `capped_power`, `tower_mod` (power towers mod m) |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -171,6 +174,15 @@ builds the table with an `int` product:
 ```sh
 c++ -std=c++20 -O2 demos/inverse.cpp -o /tmp/inv && /tmp/inv && /tmp/inv --time
 c++ -std=c++20 -fsanitize=undefined demos/inverse.cpp -o /tmp/inv_ub && /tmp/inv_ub --overflow
+```
+
+`demos/totient.cpp` (lesson 14) computes phi(10^18 - 1) dividing before it
+multiplies and multiplying first (which overflows), and runs the phi sieve to
+10^7 in `int`:
+
+```sh
+c++ -std=c++20 -O2 demos/totient.cpp -o /tmp/tot && /tmp/tot
+c++ -std=c++20 -fsanitize=undefined demos/totient.cpp -o /tmp/tot_ub && /tmp/tot_ub
 ```
 
 ## Licence
