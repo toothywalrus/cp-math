@@ -12,7 +12,7 @@ never move.
 ## Run
 
 ```sh
-python3 -m unittest                  # all tests (about 40 seconds)
+python3 -m unittest                  # all tests (about 45 seconds)
 python3 -m cpmath.lesson01           # every number and output lesson 1 shows
 python3 -m cpmath.euclid_trace 75 27 > trace-75-27.json   # lesson 1's figure
 python3 -m cpmath.lesson02           # lesson 2 (add --scan for the 8-second float-sqrt search)
@@ -44,6 +44,8 @@ python3 -m cpmath.lesson14           # lesson 14 (add --time for the timings)
 python3 -m cpmath.totient_trace 30 > phi-30.json   # lesson 14's figure
 python3 -m cpmath.lesson15           # lesson 15 (add --time for the timings)
 python3 -m cpmath.congruence_trace 12 18 30 > congruence-12-18-30.json   # lesson 15's figure
+python3 -m cpmath.lesson16           # lesson 16 (add --time for the timings)
+python3 -m cpmath.crt_trace 2:3 3:5 2:7 5:6 > crt-2-3-5-7-6.json   # lesson 16's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -70,6 +72,7 @@ reproducible.
 | 13. Modular inverses | `cpmath/inverse.py` | `inverse` (extended Euclid, any modulus), `inverse_fermat` (prime modulus), `div_mod`, `inverses_upto` (1..n mod a prime in linear time), `batch_inverses` (any list, one inversion) |
 | 14. Euler's totient and Euler's theorem | `cpmath/totient.py` | `phi` (from the factorization), `totient_sieve` (every phi up to n), `euler_inverse`, `reduce_exponent` and `pow_mod_euler` (n % phi + phi, any base), `capped_power`, `tower_mod` (power towers mod m) |
 | 15. Linear congruences | `cpmath/congruence.py` | `solve_congruence` (a x = b mod m: None or the class x0 mod m/g), `congruence_solutions` (all of them in [0, m)), `solve_congruence_bezout` (the same through `solve_linear`), `count_solutions_in_range`, `step_cycles` (the cycles of x -> x + a mod m) |
+| 16. The Chinese remainder theorem | `cpmath/crt.py` | `crt_pair` (two congruences, any moduli: None or the class mod the lcm), `crt` (any number, merged one at a time), `crt_coprime` (the formula for pairwise coprime moduli), `crt_consistent` (the pairwise test) |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -195,6 +198,15 @@ each answer against the congruence:
 ```sh
 c++ -std=c++20 -O2 demos/congruence.cpp -o /tmp/cong && /tmp/cong
 c++ -std=c++20 -fsanitize=undefined demos/congruence.cpp -o /tmp/cong_ub && /tmp/cong_ub
+```
+
+`demos/crt.cpp` (lesson 16) combines congruences whose lcm fits in
+`long long`: the classical formula overflows where merging does not, and
+merging needs a 128-bit product once a modulus is near 10^12:
+
+```sh
+c++ -std=c++20 -O2 demos/crt.cpp -o /tmp/crt && /tmp/crt
+c++ -std=c++20 -fsanitize=undefined demos/crt.cpp -o /tmp/crt_ub && /tmp/crt_ub
 ```
 
 ## Licence
