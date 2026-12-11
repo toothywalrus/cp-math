@@ -42,6 +42,8 @@ python3 -m cpmath.inverse_trace euclid 17 60 > inverse-17-60.json   # lesson 13'
 python3 -m cpmath.inverse_trace table 12 13 > inverses-13.json
 python3 -m cpmath.lesson14           # lesson 14 (add --time for the timings)
 python3 -m cpmath.totient_trace 30 > phi-30.json   # lesson 14's figure
+python3 -m cpmath.lesson15           # lesson 15 (add --time for the timings)
+python3 -m cpmath.congruence_trace 12 18 30 > congruence-12-18-30.json   # lesson 15's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -67,6 +69,7 @@ reproducible.
 | 12. Fast exponentiation | `cpmath/power.py` | `pow_mod` (square-and-multiply from the lowest bit), `pow_mod_left` (from the highest), `power` (any associative product), `mat_mul`, `mat_pow`, `fib_matrix`, `fib_doubling`, `linear_recurrence` (companion matrix), `pow_mod_digits` (exponent as a decimal string), `mul_mod` (by doubling) |
 | 13. Modular inverses | `cpmath/inverse.py` | `inverse` (extended Euclid, any modulus), `inverse_fermat` (prime modulus), `div_mod`, `inverses_upto` (1..n mod a prime in linear time), `batch_inverses` (any list, one inversion) |
 | 14. Euler's totient and Euler's theorem | `cpmath/totient.py` | `phi` (from the factorization), `totient_sieve` (every phi up to n), `euler_inverse`, `reduce_exponent` and `pow_mod_euler` (n % phi + phi, any base), `capped_power`, `tower_mod` (power towers mod m) |
+| 15. Linear congruences | `cpmath/congruence.py` | `solve_congruence` (a x = b mod m: None or the class x0 mod m/g), `congruence_solutions` (all of them in [0, m)), `solve_congruence_bezout` (the same through `solve_linear`), `count_solutions_in_range`, `step_cycles` (the cycles of x -> x + a mod m) |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -183,6 +186,15 @@ multiplies and multiplying first (which overflows), and runs the phi sieve to
 ```sh
 c++ -std=c++20 -O2 demos/totient.cpp -o /tmp/tot && /tmp/tot
 c++ -std=c++20 -fsanitize=undefined demos/totient.cpp -o /tmp/tot_ub && /tmp/tot_ub
+```
+
+`demos/congruence.cpp` (lesson 15) solves a x = b (mod 10^18) with the last
+product in `long long` (it overflows) and in `unsigned __int128`, and checks
+each answer against the congruence:
+
+```sh
+c++ -std=c++20 -O2 demos/congruence.cpp -o /tmp/cong && /tmp/cong
+c++ -std=c++20 -fsanitize=undefined demos/congruence.cpp -o /tmp/cong_ub && /tmp/cong_ub
 ```
 
 ## Licence
