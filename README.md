@@ -246,4 +246,4 @@ c++ -std=c++20 -O2 demos/pascal.cpp -o /tmp/pascal && /tmp/pascal
 
 ## Licence
 
-Not chosen yet; to be decided before the repository is made public.
+MIT, see `LICENSE`.
