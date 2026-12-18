@@ -52,6 +52,8 @@ python3 -m cpmath.lesson18           # lesson 18 (add --time for the timings)
 python3 -m cpmath.factorial_trace 6 13 6 2 > factorials-6-13.json   # lesson 18's figure
 python3 -m cpmath.lesson19           # lesson 19 (add --time for the timings)
 python3 -m cpmath.pascal_trace 9 6 > pascal-9-mod-6.json   # lesson 19's figure
+python3 -m cpmath.lesson20           # lesson 20 (add --time for the timings)
+python3 -m cpmath.lucas_trace 7 2026 505 508 > lucas-2026-mod-7.json   # lesson 20's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -82,6 +84,7 @@ reproducible.
 | 17. Orders, primitive roots and discrete logarithms | `cpmath/discrete_log.py` | `order_naive`, `order` (from the primes of phi(m)), `is_primitive_root`, `has_primitive_root`, `primitive_root` (the smallest), `discrete_log_coprime` (baby-step giant-step, the smallest x), `discrete_log` (any a and m, by taking out gcd(a, m) first) |
 | 18. Factorials, inverse factorials and nCr | `cpmath/binomial.py` | `factorial_tables` (k! and 1/k! mod a prime p > n, one power), `Binomials` (`C`, `P`, `multinomial`, `inverse` in O(1) each) |
 | 19. Binomial identities and Pascal's triangle | `cpmath/pascal.py` | `pascal_rows` and `pascal_row` (C(n, k) mod any m by Pascal's rule), `stars_and_bars`, `catalan` (exact), `catalan_mod_prime` (lesson 18's tables), `catalan_table` (the recurrence, mod any m) |
+| 20. Lucas's theorem | `cpmath/lucas.py` | `base_digits`, `Lucas` (C(n, k) mod a prime p for any n, from tables to p - 1), `binomial_falling` and `binomial_lucas` (no tables, for a large p), `binomial_squarefree` (with the Chinese remainder theorem), `nonzero_in_row` |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -242,6 +245,14 @@ by the recurrence and where the binomial formula's loop overflows first:
 
 ```sh
 c++ -std=c++20 -O2 demos/pascal.cpp -o /tmp/pascal && /tmp/pascal
+```
+
+`demos/lucas.cpp` (lesson 20) builds the tables for p = 1000003, answers
+10^5 and 10^7 random queries with n below 10^18 by Lucas's theorem, and finds
+the largest prime whose residues can be multiplied in `int`:
+
+```sh
+c++ -std=c++20 -O2 demos/lucas.cpp -o /tmp/lucas && /tmp/lucas
 ```
 
 ## Licence
