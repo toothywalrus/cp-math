@@ -29,7 +29,7 @@ class TestInclusionExclusion(unittest.TestCase):
         self.assertEqual(signed_products([2, 3, 5]), [1, -2, -3, 6, -5, 10, 15, -30])
 
     def test_coprime_every_small_case(self):
-        # every n <= 60 and every range within -10..60
+        # every n <= 60; ranges within -10..60 from every seventh start to every end
         for n in range(1, 61):
             good = [math.gcd(x, n) == 1 for x in range(-10, 61)]
             for lo in range(-10, 61, 7):

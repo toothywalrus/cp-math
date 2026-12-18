@@ -8,6 +8,9 @@ and mod 5 that is Lucas's theorem, and the two residues give the value mod
 7 (or 3) digits of 99 + t matter, so the coefficients repeat with period
 2^7 * 5^3 = 16000 in t: one table of 16000 coefficients, few of them not 0,
 serves every offset.
+
+The part 2 example comes from a public repository of solutions,
+maneatingape/advent-of-code-rust on GitHub, in tests/year2019/day16.rs.
 """
 from cpmath.lucas import binomial_squarefree
 

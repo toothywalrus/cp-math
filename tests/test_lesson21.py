@@ -20,7 +20,7 @@ class TestExercises(unittest.TestCase):
                 self.assertEqual(count, math.comb(n, k) * derangements(n - k))
 
     def test_4(self):
-        # exactly: |D_n - n!/e| < 1/2, with 1/e between two partial sums of its series
+        # |D_n - n!/e| < 1/2 in exact fractions, with 80 terms of the series for 1/e
         from fractions import Fraction
         s = sum(Fraction((-1) ** j, math.factorial(j)) for j in range(80))
         for n in range(1, 60):
