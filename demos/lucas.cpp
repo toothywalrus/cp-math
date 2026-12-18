@@ -1,6 +1,6 @@
 // Lesson 20: Lucas's theorem in C++. Tables of k! and 1/k! mod p = 1000003,
 // then C(n, k) mod p for n up to 10^18, whose base-p numbers have at most
-// four digits; and the largest prime whose residues can be multiplied in int.
+// three digits; and the largest prime whose residues can be multiplied in int.
 //
 //   c++ -std=c++20 -O2 demos/lucas.cpp -o /tmp/lucas && /tmp/lucas
 #include <chrono>
