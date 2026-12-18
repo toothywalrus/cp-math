@@ -56,6 +56,8 @@ python3 -m cpmath.lesson20           # lesson 20 (add --time for the timings)
 python3 -m cpmath.lucas_trace 7 2026 505 508 > lucas-2026-mod-7.json   # lesson 20's figure
 python3 -m cpmath.lesson21           # lesson 21 (add --time for the timings)
 python3 -m cpmath.inclusion_exclusion_trace 40 2 3 5 > coprime-40-2-3-5.json   # lesson 21's figure
+python3 -m cpmath.lesson22           # lesson 22 (add --time for the timings)
+python3 -m cpmath.mobius_trace 20 > invert-20.json   # lesson 22's figure
 ```
 
 The tests are property tests: each function is compared with a brute-force
@@ -88,6 +90,7 @@ reproducible.
 | 19. Binomial identities and Pascal's triangle | `cpmath/pascal.py` | `pascal_rows` and `pascal_row` (C(n, k) mod any m by Pascal's rule), `stars_and_bars`, `catalan` (exact), `catalan_mod_prime` (lesson 18's tables), `catalan_table` (the recurrence, mod any m) |
 | 20. Lucas's theorem | `cpmath/lucas.py` | `base_digits`, `Lucas` (C(n, k) mod a prime p for any n, from tables to p - 1), `binomial_falling` and `binomial_lucas` (no tables, for a large p), `binomial_squarefree` (with the Chinese remainder theorem), `nonzero_in_row` |
 | 21. Inclusion–exclusion | `cpmath/inclusion_exclusion.py` | `signed_products`, `count_coprime` (numbers coprime to n in a range), `count_divisible_by_any` (lcms, with pruning), `derangements`, `derangement_table` (mod any m), `surjections`, `bounded_sums` (stars and bars with an upper limit) |
+| 22. The Möbius function and Möbius inversion | `cpmath/mobius.py` | `mobius`, `coprime_pairs` and `pairs_with_gcd` (in a grid), `sum_over_divisors`, `invert_divisor_sums`, `invert_multiple_sums`, `pairs_divisible`, `coprime_pairs_in` and `pairs_by_gcd` (in an array), `primitive_words` |
 
 `demos/lcm_overflow.cpp` shows the C++ overflow lesson 1 warns about:
 
@@ -264,6 +267,15 @@ answers an lcm that overflows gives in `count_any`:
 
 ```sh
 c++ -std=c++20 -O2 demos/inclusion_exclusion.cpp -o /tmp/ie && /tmp/ie
+```
+
+`demos/mobius.cpp` (lesson 22) runs the Möbius sieve and the coprime-pair
+count to 10^7 and counts the pairs of 10^6 random values by their gcd; with
+`--overflow` it takes the products for N = 50000 in `int`:
+
+```sh
+c++ -std=c++20 -O2 demos/mobius.cpp -o /tmp/mob && /tmp/mob
+c++ -std=c++20 -fsanitize=undefined demos/mobius.cpp -o /tmp/mob_ub && /tmp/mob_ub --overflow
 ```
 
 ## Licence
